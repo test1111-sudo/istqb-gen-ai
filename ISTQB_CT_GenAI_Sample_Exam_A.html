@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISTQB CT-GenAI Sample Exam A v1.1</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0B2545;--blue:#1A56A0;--blue2:#2E72C4;--blue-lt:#D6E8FB;--blue-pale:#EEF5FD;
+  --green:#0F6B3A;--green2:#1A8A4E;--green-lt:#C8EDD8;--green-pale:#EAF7EF;
+  --red:#8B1A2A;--red2:#B02030;--red-lt:#F5CCCC;--red-pale:#FEF0F0;
+  --amber:#7A5000;--amber2:#B07000;--amber-pale:#FFFBF0;--amber-lt:#FAE6B0;
+  --violet:#4A1A7A;--violet2:#6E35B0;--violet-pale:#F7F0FF;--violet-lt:#E0D0FF;
+  --gray1:#1A1A2E;--gray2:#3D4A5C;--gray3:#6B7A8D;--gray5:#D8E0E8;--gray6:#F0F4F8;
+  --bg:#F5F7FA;--surface:#fff;--border:#D0DBE8;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--gray1);line-height:1.6}
+.hdr{background:var(--navy);padding:14px 24px;position:sticky;top:0;z-index:100}
+.hdr-t{color:#fff;font-size:16px;font-weight:700}
+.hdr-s{color:rgba(255,255,255,.55);font-size:11px;margin-top:2px}
+.hdr-info{color:rgba(255,255,255,.7);font-size:11px;margin-top:4px}
+.wrap{max-width:860px;margin:0 auto;padding:24px 20px 60px}
+.qcard{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:18px;overflow:hidden}
+.qtop{padding:12px 18px;border-bottom:1px solid var(--gray6);display:flex;align-items:center;gap:10px;background:var(--gray6)}
+.qnum{width:34px;height:34px;border-radius:7px;background:var(--navy);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.qnum.k3{background:var(--violet2)}
+.qmeta{flex:1}
+.qlo{font-size:10px;color:var(--gray3)}
+.chips{display:flex;gap:5px;margin-top:2px}
+.chip{font-size:9px;padding:1px 6px;border-radius:3px;border:1px solid;font-family:"SF Mono","Courier New",monospace}
+.chip-lo{background:var(--blue-pale);color:var(--blue);border-color:var(--blue-lt)}
+.chip-k{background:var(--gray6);color:var(--gray3);border-color:var(--gray5)}
+.chip-p{background:var(--violet-pale);color:var(--violet2);border-color:var(--violet-lt)}
+.chip-m{background:var(--amber-pale);color:var(--amber2);border-color:var(--amber-lt)}
+.qpts{font-size:11px;color:var(--gray3);white-space:nowrap}
+.qtext{padding:16px 20px 12px;font-size:14px;color:var(--gray1);white-space:pre-wrap;line-height:1.7}
+.hint{margin:0 14px 8px;background:var(--amber-pale);border:1px solid var(--amber-lt);border-radius:7px;padding:7px 11px;font-size:12px;color:var(--amber2);font-weight:500}
+.opts{padding:0 14px 10px;display:flex;flex-direction:column;gap:6px}
+.opt{padding:10px 13px;border:1.5px solid var(--border);border-radius:8px;font-size:13px;color:var(--gray2);display:flex;gap:9px;align-items:flex-start;line-height:1.55}
+.opt-l{width:24px;height:24px;border-radius:4px;border:1.5px solid var(--border);background:var(--gray6);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:"SF Mono","Courier New",monospace;margin-top:1px}
+details.reveal{margin:8px 14px 12px}
+details.reveal summary{padding:9px 14px;background:var(--navy);color:#fff;border-radius:7px;cursor:pointer;font-size:12px;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px;user-select:none}
+details.reveal summary::-webkit-details-marker{display:none}
+details.reveal summary::before{content:"▶";font-size:10px;transition:transform .2s;display:inline-block}
+details.reveal[open] summary::before{transform:rotate(90deg)}
+details.reveal summary:hover{background:#1A3A6B}
+.ans-body{padding:13px 15px;background:var(--green-pale);border:1px solid var(--green-lt);border-top:none;border-radius:0 0 7px 7px;font-size:13px;line-height:1.72;color:var(--gray2)}
+.ans-hdr{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ans-tag{font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:2px 9px;border-radius:12px;background:var(--green2);color:#fff}
+.ans-correct{font-size:12.5px;font-weight:700;color:var(--green);margin-bottom:6px}
+.ans-exp{color:var(--gray2)}
+.ans-ref{font-family:"SF Mono","Courier New",monospace;font-size:10px;color:var(--gray3);margin-top:8px}
+.score-info{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:20px}
+.score-info h2{font-size:15px;color:var(--navy);margin-bottom:8px}
+.score-info p{font-size:13px;color:var(--gray2);margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-t">ISTQB CT-GenAI &mdash; Official Sample Exam A</div>
+  <div class="hdr-s">Specialist Level &middot; Compatible with Syllabus v1.1 (April 2026)</div>
+  <div class="hdr-info">40 Questions &middot; 46 Points &middot; Pass mark: 30/46 (65%) &middot; 60 minutes &middot; Click "Reveal Answer" after each question</div>
+</div>
+<div class="wrap">
+  <div class="score-info">
+    <h2>Instructions</h2>
+    <p>Read each question carefully. Select your answer mentally, then click <strong>Reveal Answer &amp; Explanation</strong> to check.</p>
+    <p>Questions 12, 13, 14, 15, 16, 20 are worth <strong>2 points</strong> each (K3 — shown with purple badge). All others are 1 point.</p>
+    <p>Questions 6 and 28 require you to <strong>Select TWO</strong> options.</p>
+    <p>Pass mark: <strong>30 out of 46 points (65%)</strong></p>
+  </div>
+  <div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">1</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-1.1.1 — Chapter 1</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-1.1.1</span>
+        <span class="chip chip-k">K1</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q1 of 40</div>
+  </div>
+  <div class="qtext">Match each type of AI technology (1–4) with its CORRECT description (A–D):
+
+1. Symbolic AI
+2. Classical machine learning
+3. Deep learning
+4. Generative AI
+
+A. Uses neural networks to automatically learn features from data.
+B. Uses rule-based systems to mimic human decision-making.
+C. Uses deep learning to create new data by learning from its training data.
+D. Uses a data-driven approach that requires feature selection.</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>1D, 2B, 3A, 4C</div></div>
+<div class="opt"><div class="opt-l">B</div><div>1D, 2C, 3B, 4A</div></div>
+<div class="opt"><div class="opt-l">C</div><div>1C, 2B, 3D, 4A</div></div>
+<div class="opt"><div class="opt-l">D</div><div>1B, 2D, 3A, 4C</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: D</div>
+      <div class="ans-exp">The correct mapping is: 1-Symbolic AI = B (rule-based systems), 2-Classical ML = D (data-driven, requires feature selection), 3-Deep learning = A (neural networks, learns features automatically), 4-Generative AI = C (uses deep learning to create new data). Option a is wrong because 1→D and 2→B are swapped. Option b puts Symbolic AI as data-driven which is incorrect. Option c puts GenAI as rule-based which is wrong.</div>
+      <div class="ans-ref">GenAI-1.1.1 | K1 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">2</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-1.1.2 — Chapter 1</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-1.1.2</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q2 of 40</div>
+  </div>
+  <div class="qtext">Consider the realm of Large Language Models (LLMs). Which of the following options BEST explains why context window limitations affect LLM's text processing capabilities?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Because context windows restrict temporal processing sequences, preventing LLMs from maintaining chronological consistency across extended text analysis.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Because context windows prevent cross-referencing capabilities, limiting LLMs' ability to connect information across different document sources simultaneously.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Because context windows force LLMs to discard earlier information, which may contain relevant details needed for understanding later content.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Because context windows constrain parsing granularity levels, restricting LLMs from adjusting between character-level and document-level analysis approaches.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: C</div>
+      <div class="ans-exp">The context window is the amount of preceding text (in tokens) an LLM can consider when generating a response. When content exceeds the context window, the model loses access to earlier information — it is effectively discarded. This is why a model analysing a very long document may lose context from the beginning by the time it reaches the end. Options a, b, and d describe concepts (temporal sequences, cross-referencing, parsing granularity) that are not how context windows actually work.</div>
+      <div class="ans-ref">GenAI-1.1.2 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">3</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-1.1.2 — Chapter 1</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-1.1.2</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q3 of 40</div>
+  </div>
+  <div class="qtext">Which of the following statements BEST describes tokenization in processing text for LLMs?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Tokenization converts tokens into high-dimensional vectors to capture their meaning.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Tokenization creates the building blocks used to understand and generate text.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Tokenization generates contextually appropriate responses using neural networks.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Tokenization predicts the next token in a sequence based on learned relationships.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: B</div>
+      <div class="ans-exp">Tokenization is the process of breaking down text into smaller units called tokens — these are the fundamental building blocks the LLM uses to understand and generate text. Option a describes embeddings (not tokenization). Option c describes what the LLM does with the tokens after processing (generation). Option d describes inference/prediction, which happens after tokenization.</div>
+      <div class="ans-ref">GenAI-1.1.2 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">4</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-1.1.3 — Chapter 1</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-1.1.3</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q4 of 40</div>
+  </div>
+  <div class="qtext">In the context of software testing, which of the following statements (i–v) about foundation, instruction-tuned, and reasoning LLMs are CORRECT?
+
+i. Foundation LLMs excel at generating test cases from high-level requirements without structured input.
+ii. Reasoning LLMs excel at creating test scripts that strictly follow predefined organizational templates.
+iii. Instruction-tuned LLMs excel at autonomously prioritizing test execution based on real-time user feedback.
+iv. Reasoning LLMs excel at synthesizing data from defect reports to detect trends and prioritize test efforts.
+v. Instruction-tuned LLMs excel at generating test cases that adhere to Gherkin language syntax.</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>i, ii, and iii</div></div>
+<div class="opt"><div class="opt-l">B</div><div>ii, iii, and iv</div></div>
+<div class="opt"><div class="opt-l">C</div><div>i, ii, and v</div></div>
+<div class="opt"><div class="opt-l">D</div><div>iv, and v</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: D</div>
+      <div class="ans-exp">Statement iv is correct — reasoning LLMs excel at complex analytical tasks like synthesising defect data and prioritising test efforts (multi-step logical reasoning). Statement v is correct — instruction-tuned LLMs follow structured instructions reliably, making them ideal for generating test cases in a specific syntax like Gherkin. Statements i, ii, iii are incorrect: i — Foundation LLMs require further adaptation, not direct use; ii — following organisational templates is an instruction-following task suited to instruction-tuned, not reasoning LLMs; iii — autonomous prioritisation based on real-time feedback exceeds typical instruction-tuned capabilities.</div>
+      <div class="ans-ref">GenAI-1.1.3 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">5</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-1.1.4 — Chapter 1</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-1.1.4</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q5 of 40</div>
+  </div>
+  <div class="qtext">Which of the following statements BEST describes the relation between multimodal LLMs and vision-language models?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Multimodal LLMs are a subset of vision-language models designed to handle diverse inputs.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Vision-language models are a subset of multimodal LLMs focusing on visual and textual data.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Vision-language models are unrelated to multimodal LLMs and focus only on the user interface.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Multimodal LLMs and vision-language models are interchangeable terms.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: B</div>
+      <div class="ans-exp">According to the syllabus, multimodal LLMs can process multiple data types including text, images, audio, and video. Vision-language models are a specific subset of multimodal LLMs that focus specifically on integrating visual and textual information. So the hierarchy is: Multimodal LLMs (broad) ⊃ Vision-language models (specific subset). Option a reverses the relationship. Option c is wrong — they are directly related. Option d is wrong — they are not interchangeable; vision-language is a subset.</div>
+      <div class="ans-ref">GenAI-1.1.4 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">6</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-1.2.1 — Chapter 1</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-1.2.1</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        <span class="chip chip-m">Select TWO</span>
+      </div>
+    </div>
+    <div class="qpts">Q6 of 40</div>
+  </div>
+  <div class="qtext">Which TWO of the following options represent key capabilities of LLMs in test tasks?</div>
+  <div class="hint">⚠ Select TWO options</div>
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Identifying ambiguities and inconsistencies in requirements.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Generating complete application code for deployment.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Automating the execution of all test scripts without human intervention.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Performing exploratory testing on software applications.</div></div>
+<div class="opt"><div class="opt-l">E</div><div>Creating diverse test data with various combinations and boundary values.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: A and E</div>
+      <div class="ans-exp">Option a is correct — the syllabus explicitly lists 'requirements analysis and improvement: LLMs can identify ambiguities, inconsistencies, or missing information' as a key LLM capability. Option e is correct — 'test data generation: LLMs can generate datasets, set boundary values, and create different combinations of test data' is also explicitly listed. Option b is wrong — LLMs assist with test scripts, not full application deployment code. Option c is wrong — the syllabus emphasises human-in-the-loop; LLMs do not automate ALL execution without human intervention. Option d is wrong — exploratory testing requires human judgment and is a Q3 quadrant activity.</div>
+      <div class="ans-ref">GenAI-1.2.1 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">7</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-1.2.2 — Chapter 1</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-1.2.2</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q7 of 40</div>
+  </div>
+  <div class="qtext">Which of the following statements BEST explains the difference between AI chatbots and LLM-powered testing applications in the context of software testing?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>AI chatbots are more suited for specific test tasks, while LLM-powered testing applications focus on ad hoc interactions.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Both AI chatbots and LLM-powered testing applications are designed to perform identical tasks without any configuration differences.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>LLM-powered testing applications rely on conversational prompts, while AI chatbots require integration into test tools and test processes.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>AI chatbots offer conversational interfaces for ad hoc test tasks, while LLM-powered testing applications provide customized solutions for specific test tasks.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: D</div>
+      <div class="ans-exp">The syllabus clearly distinguishes: AI chatbots provide a conversational interface for ad hoc interactions, exploratory queries, and quick access to testing knowledge. LLM-powered testing applications integrate LLM capabilities via APIs to perform well-defined, often automated, specific test tasks within existing test frameworks. Option a reverses the distinction. Option b is incorrect — they are fundamentally different. Option c reverses the descriptions entirely.</div>
+      <div class="ans-ref">GenAI-1.2.2 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">8</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-2.1.1 — Chapter 2</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-2.1.1</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q8 of 40</div>
+  </div>
+  <div class="qtext">A tester is examining a structured prompt used to obtain LLM assistance for performance test analysis. One of the components of this prompt reads: "Test reports from performance testing tools, system monitoring logs during peak usage periods, and application performance benchmarks from previous releases".
+
+In which component of the six-part prompt structure would this description MOST LIKELY appear?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Context</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Input data</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Constraints</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Output format</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: B</div>
+      <div class="ans-exp">The six prompt components are: Role, Context, Instruction, Input data, Constraints, Output format. 'Test reports from performance testing tools, system monitoring logs, and benchmarks' are actual data files/artefacts being provided for the LLM to analyse — this is Input data. Context would describe the background situation (e.g. 'You are testing a financial system under high load'). Constraints would be restrictions (e.g. 'Focus only on response time metrics'). Output format would specify how to present results.</div>
+      <div class="ans-ref">GenAI-2.1.1 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">9</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-2.1.1 — Chapter 2</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-2.1.1</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q9 of 40</div>
+  </div>
+  <div class="qtext">A tester wants an LLM to analyze a requirements specification for potential defects. In the structured prompt the tester is using, one line reads: "The potential defects must be provided in a markdown table with the following columns: ID, requirement reference, defect type, description, severity".
+
+In which component of the six-part prompt structure would this line MOST LIKELY appear?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Instructions</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Constraints</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Output format</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Context</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: C</div>
+      <div class="ans-exp">The line specifies exactly how the output should be structured — a markdown table with specific named columns (ID, requirement reference, defect type, description, severity). This is the Output format component, which specifies 'the expected format, structure or characteristics of the response.' Instructions would say what to do (e.g. 'Analyse the requirements for defects'). Constraints would add restrictions on how to do it. Context would describe the background.</div>
+      <div class="ans-ref">GenAI-2.1.1 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">10</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-2.1.2 — Chapter 2</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-2.1.2</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q10 of 40</div>
+  </div>
+  <div class="qtext">Which of the following BEST differentiates prompt chaining, few-shot prompting, and meta prompting techniques?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Prompt chaining focuses on providing examples, few-shot prompting breaks tasks into subtasks, and meta prompting refines prompts manually.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Few-shot prompting provides guidance with examples, prompt chaining breaks tasks into multiple prompts, and meta prompting allows the model to iteratively refine its own prompts.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Meta prompting emphasizes breaking down tasks into steps, prompt chaining uses examples, and few-shot prompting focuses on manual optimization of prompts.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Prompt chaining provides guidance without examples, few-shot provides guidance with examples, and meta prompting relies on tester-defined prompts.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: B</div>
+      <div class="ans-exp">Option b correctly describes all three: Few-shot = provides examples to guide the model. Prompt chaining = breaks tasks into sequential prompts where each output feeds the next. Meta prompting = leverages the LLM's ability to generate or refine its own prompts iteratively. Option a reverses chaining and few-shot. Option c assigns meta prompting the role of chaining. Option d incorrectly says meta prompting relies on tester-defined prompts — it relies on the LLM to help create them.</div>
+      <div class="ans-ref">GenAI-2.1.2 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">11</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-2.1.3 — Chapter 2</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-2.1.3</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q11 of 40</div>
+  </div>
+  <div class="qtext">What is the primary function of a system prompt in interactions with LLMs?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>To provide a framework for the LLM behavior for the entire conversation.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>To provide specific questions or instructions from the user to the LLM.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>To adjust dynamically with each user interaction and set the conversation's context.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>To include visible input from the user and set rules for the conversation.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: A</div>
+      <div class="ans-exp">The system prompt acts as a predefined command set that defines the LLM's behaviour, personality, and operational parameters for the ENTIRE conversation. It stays constant throughout the session. Option b describes a user prompt. Option c is wrong — the system prompt does NOT adjust dynamically; that is what user prompts do. Option d is wrong — the system prompt is typically hidden from the user, not visible input.</div>
+      <div class="ans-ref">GenAI-2.1.3 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum k3">12</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-2.2.1 — Chapter 2</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-2.2.1</span>
+        <span class="chip chip-k">K3</span>
+        <span class="chip chip-p">2 pts</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q12 of 40</div>
+  </div>
+  <div class="qtext">You are tasked with applying the following test approach to a set of stable requirements for a new project: generate test conditions, prioritize them based on risk level, and identify potential coverage gaps. The requirements have already been thoroughly reviewed for defects.
+
+Which of the following sequences of steps (i–v) should you follow to effectively apply Generative AI to implement this test approach using a prompt chaining technique?
+
+i. Submit the requirements to the LLM and prompt it to produce test conditions based on those requirements.
+ii. Provide the test conditions to the LLM, ensuring it understands the context for prioritization, and prompt it to prioritize those test conditions accordingly.
+iii. Provide the prioritized test conditions to the LLM and prompt it to analyze them to determine whether all aspects of the requirements are addressed in the test conditions.
+iv. Submit the requirements to the LLM and prompt it to produce prioritized test conditions that address all aspects of the requirements.
+v. Submit the requirements to the LLM and prompt it to detect inconsistencies and ambiguities in those requirements.</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>i, ii, and iii</div></div>
+<div class="opt"><div class="opt-l">B</div><div>iv, and ii</div></div>
+<div class="opt"><div class="opt-l">C</div><div>i, iii, and v</div></div>
+<div class="opt"><div class="opt-l">D</div><div>v, and iv</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: A</div>
+      <div class="ans-exp">The task requires: (1) generate test conditions, (2) prioritise by risk, (3) check coverage gaps. Using prompt chaining means each step is a separate prompt. Step i generates test conditions from requirements. Step ii takes those conditions and prioritises them. Step iii takes the prioritised conditions and checks for coverage gaps. This is a clean three-step chain. Option b (iv + ii) skips the chaining by combining generation and prioritisation into one prompt (iv), then adds prioritisation again (ii) — contradictory. Step v is about finding defects in requirements — the scenario says requirements are already reviewed, so v is not needed.</div>
+      <div class="ans-ref">GenAI-2.2.1 | K3 | 2 points</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum k3">13</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-2.2.2 — Chapter 2</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-2.2.2</span>
+        <span class="chip chip-k">K3</span>
+        <span class="chip chip-p">2 pts</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q13 of 40</div>
+  </div>
+  <div class="qtext">Consider applying the few-shot structured prompting technique to generate Gherkin-style test cases (i.e., scenario-based) for the following user story and acceptance criterion:
+
+• User story: "As a user, I want to reset my password so that I can regain access to my account if I forget it."
+• Acceptance criterion: "When a user submits a registered email address then they receive a password reset email."
+
+You can rely on predefined examples that include user stories, acceptance criteria, and Gherkin-style test cases. Which one of the following prompts is BEST suited to this task?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Prompt A — Role: Act as a test analyst. Context: You are testing a password reset functionality. Instruction: Generate Gherkin-style test cases using predefined examples as a guide. Input Data: user story and acceptance criterion. Constraints: Rely on best practices. Output Format: Generate test cases with expected results.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Prompt B — Role: Act as a test analyst specializing in Gherkin-style test cases. Context: You are testing a password reset functionality. Instruction: Generate Gherkin-style test cases using predefined examples as a guide. Input Data: user story and acceptance criterion. Constraints: Use Given-When-Then syntax and ensure alignment with the acceptance criterion. Output Format: Respect the given Gherkin-style test case format.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Prompt C — Role: Act as a test analyst. Context: You are testing a password reset functionality. Instruction: Generate Gherkin-style test cases. Rely on best practices. Input Data: user story and acceptance criterion. Constraints: Use Given-When-Then syntax. Output Format: Respect the given Gherkin-style test case format.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Prompt D — Role: Act as a test analyst. Context: You are testing a password reset functionality. Instruction: Generate at least two Gherkin-style test cases. Focus on edge cases. Input Data: user story and acceptance criterion. Constraints: Ensure all test cases follow Given-When-Then syntax. Output Format: Respect the given Gherkin-style test case format.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: B</div>
+      <div class="ans-exp">Prompt B is best because it correctly applies few-shot prompting (includes predefined examples in the Instruction) AND has all six components well-defined AND specifies the Given-When-Then constraint AND aligns output format with the Gherkin style. Prompt A is weak — it includes predefined examples but the constraints say only 'rely on best practices' without specifying Gherkin syntax. Prompt C does NOT include predefined examples — this makes it a structured prompt but NOT a few-shot prompt. Prompt D also lacks predefined examples and adds an edge case focus not requested in the task.</div>
+      <div class="ans-ref">GenAI-2.2.2 | K3 | 2 points</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum k3">14</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-2.2.3 — Chapter 2</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-2.2.3</span>
+        <span class="chip chip-k">K3</span>
+        <span class="chip chip-p">2 pts</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q14 of 40</div>
+  </div>
+  <div class="qtext">You are tasked with applying structured prompting to analyze regression test results. Here is an initial draft of the prompt:
+
+Role: Act as a test analyst.
+Context: Analyze raw regression test results from a recent test execution cycle.
+Instruction: Identify discrepancies in the test results.
+Input Data: Use the attached file containing raw test results.
+Constraints: Use the known anomalies list for cross-checking.
+Output Format: Provide a list of discrepancies using a table format.
+
+You are asked to improve this prompt. Which of the following improvements would BEST align the prompt with structured prompt engineering best practices for comprehensive regression test report analysis?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Add a step to cluster similar issues and cross-check findings against the known anomalies list.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Specify that the role is a regression test analyst specializing in actionable insights.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Expand the instruction to include separating expected results and actual results, clustering issues, and highlighting discrepancies.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Include references to regression testing principles such as "Given-When-Then" in the constraints.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: C</div>
+      <div class="ans-exp">The weakest part of the original prompt is the Instruction — 'Identify discrepancies' is vague and insufficient for comprehensive regression analysis. The best improvement is to expand the Instruction to be more explicit and comprehensive: separate expected from actual results, cluster similar issues, and highlight discrepancies. This directly addresses the 'comprehensive' requirement. Option a adds a step to the constraints section, but constraints are about restrictions not actions. Option b improves the role but role refinement has the least impact on output quality here. Option d is wrong — Given-When-Then is a Gherkin format, not a regression testing principle.</div>
+      <div class="ans-ref">GenAI-2.2.3 | K3 | 2 points</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum k3">15</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-2.2.4 — Chapter 2</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-2.2.4</span>
+        <span class="chip chip-k">K3</span>
+        <span class="chip chip-p">2 pts</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q15 of 40</div>
+  </div>
+  <div class="qtext">You are using an LLM to assist in preparing actionable test metrics from raw data. The metrics include test progress, defect trends, and coverage, displayed graphically and explained with text. Your goal is to improve the prompt to ensure generated metrics are accurate, actionable, and easily interpretable by stakeholders.
+
+Initial prompt:
+Role: Act as a test manager.
+Context: You are provided with raw data from test tools.
+Instruction: Generate test progress metrics, defect trend metrics, and coverage metrics from the raw data.
+Input Data: Use the attached file containing raw test results.
+Constraints: Ensure that the output is concise and understandable.
+Output Format: Display metrics on a dashboard.
+
+Which of the following improvements would BEST enhance the LLM's ability to produce accurate and actionable metrics?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Specify that the role is a test manager focusing on actionable insights and decision support, ensuring comprehensive analysis of test data.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Add an instruction to include potential risks identified from the trends in the generated metrics, along with their impact assessment and priority levels.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Expand the output format to include a plain-language summary that interprets the metrics and outlines next steps for stakeholders.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Emphasize constraints that the output is also easily interpretable by stakeholders, using clear language and avoiding technical jargon throughout the response.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: C</div>
+      <div class="ans-exp">The goal explicitly states metrics should be 'easily interpretable by stakeholders' and include both graphical display AND text explanation. The output format currently only says 'display on a dashboard' — it is missing the plain-language interpretation and next steps for stakeholders. Expanding the output format to include a summary directly addresses both requirements. Option a improves the role but has minimal impact on the output quality for stakeholders. Option b adds risk analysis which is not part of the stated goal. Option d strengthens a constraint that already exists rather than addressing the missing output requirement.</div>
+      <div class="ans-ref">GenAI-2.2.4 | K3 | 2 points</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum k3">16</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-2.2.5 — Chapter 2</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-2.2.5</span>
+        <span class="chip chip-k">K3</span>
+        <span class="chip chip-p">2 pts</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q16 of 40</div>
+  </div>
+  <div class="qtext">Your goal is to create test cases for an AI-based system that suffers from the test oracle problem, preventing you from determining expected results. You can only count on a few existing test cases with known expected results. Through appropriate analysis, you have identified a set of well-defined transformation rules that specify how changes to inputs affect expected results. These rules can be applied to all existing test cases. You have decided to rely on Generative AI, providing a given LLM with: the existing test cases with their inputs and expected results, a clear description of the transformation rules, and guidelines for generating additional test cases by precisely applying these rules to the relevant existing test cases.
+
+Which of the following prompting techniques is BEST suited to achieve your goal in this scenario?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Few-shot prompting</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Prompt chaining</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Meta prompting</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Zero-shot prompting</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: A</div>
+      <div class="ans-exp">The scenario provides: existing test cases with known inputs and expected results (these are the examples/shots), transformation rules, and guidelines for generating more cases in the same pattern. Providing examples of input-output pairs and rules for the LLM to follow and generalise from is the definition of few-shot prompting. The existing test cases serve as the 'shots' — examples showing the LLM the desired pattern. Prompt chaining is for sequential multi-step tasks. Meta prompting is for when you need the LLM to help craft the prompt. Zero-shot would provide no examples — but we have examples here.</div>
+      <div class="ans-ref">GenAI-2.2.5 | K3 | 2 points</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">17</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-2.3.1 — Chapter 2</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-2.3.1</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q17 of 40</div>
+  </div>
+  <div class="qtext">You are leveraging Generative AI to assist in testing an entertainment software application. The Generative AI model generates test cases for user interaction scenarios, test scripts for API interactions, and synthetic test data to address edge cases.
+
+To effectively evaluate the Generative AI model's performance and to refine prompts, which combination of metrics and actions BEST ensures comprehensive assessment and improvement?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Evaluate the diversity of test cases to ensure varied input scenarios and use test execution success rate to validate the functionality of generated API test scripts.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Apply accuracy and completeness metrics to validate test cases against entertainment software requirements and rely on time efficiency to compare AI-generated test scripts with manual test efforts.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Focus on precision to ensure generated test data meets entertainment software compliance standards, while contextual fit and test execution success rate assesses the alignment and usability of test scripts.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Prioritize relevance and contextual fit for all outputs to maintain consistency with entertainment software requirements and include diversity metrics to expand edge case coverage.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: A</div>
+      <div class="ans-exp">The scenario has three outputs: test cases (user interaction scenarios), API test scripts, and synthetic test data for edge cases. Option a addresses two key outputs directly: Diversity for test cases (ensuring varied input scenarios — critical for user interaction testing) and Execution success rate for API test scripts (validating the scripts actually run). This is the most directly aligned combination. Option b uses accuracy and completeness for test cases (valid) but time efficiency for scripts is less useful than execution success rate. Option c uses precision for test data compliance but precision is about correctness, not edge case diversity. Option d uses relevance/contextual fit broadly but misses the API script validation dimension.</div>
+      <div class="ans-ref">GenAI-2.3.1 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">18</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-2.3.2 — Chapter 2</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-2.3.2</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q18 of 40</div>
+  </div>
+  <div class="qtext">Which of the following techniques for evaluating and iteratively refining prompts is BEST suited for determining why an LLM consistently generates test cases with wrong expected results that contradict the input requirements, thereby providing insights to optimize the prompt and prevent similar errors?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Output analysis</div></div>
+<div class="opt"><div class="opt-l">B</div><div>A/B testing of prompts</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Adjusting prompt length and specificity</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Integrating user feedback</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: A</div>
+      <div class="ans-exp">The problem is systematic wrong expected results that contradict requirements. To understand WHY this keeps happening, you need to examine the AI-generated output in detail — compare it against the requirements, identify the pattern of errors, and understand what is causing the contradiction. This is output analysis: 'Examine AI-generated output for inaccuracies or inconsistencies with respect to the test basis. Understanding the types of errors can help refine prompts to avoid similar defects in future iterations.' A/B testing compares prompt versions but doesn't diagnose why. Adjusting length/specificity is a refinement action, not a diagnostic technique. User feedback gathers opinions but doesn't explain the root cause of systematic errors.</div>
+      <div class="ans-ref">GenAI-2.3.2 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">19</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-3.1.1 — Chapter 3</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-3.1.1</span>
+        <span class="chip chip-k">K1</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q19 of 40</div>
+  </div>
+  <div class="qtext">What is a hallucination in the context of LLM outputs?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>A logical error where the LLM fails to follow a multi-step reasoning process accurately.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>A bias in the LLM output caused by the training data favoring certain perspectives.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>A generation of irrelevant or factually incorrect output by the LLM for a given task.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>A limitation of the LLM to understand non-English perspectives in test generation tasks.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: C</div>
+      <div class="ans-exp">From the official syllabus glossary: Hallucination = wrong information created by an LLM. More precisely: an LLM generates output that appears factually correct but is actually incorrect or irrelevant to the given task. Option a describes a reasoning error (flawed multi-step logic). Option b describes bias (training data favouring certain perspectives). Option d describes a specific manifestation of bias (language/cultural bias), not hallucination.</div>
+      <div class="ans-ref">GenAI-3.1.1 | K1 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum k3">20</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-3.1.2 — Chapter 3</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-3.1.2</span>
+        <span class="chip chip-k">K3</span>
+        <span class="chip chip-p">2 pts</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q20 of 40</div>
+  </div>
+  <div class="qtext">You are using Generative AI to create test cases for an e-commerce (e-shop) application. The following features have been explicitly mentioned in the project briefing:
+• cart management
+• discount code application
+• order confirmation email generation
+
+Based on these details, which of the following AI-generated test cases MOST LIKELY represents a hallucination?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Verify that a user can add multiple items to their cart and proceed to checkout.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Verify that a user cannot apply an expired discount code during checkout.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Verify that a user receives a confirmation email after successfully placing an order.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Verify that a user can create a wishlist to save favorite items for later.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: D</div>
+      <div class="ans-exp">A hallucination is when the LLM generates content that is not grounded in the provided requirements — it invents something that doesn't exist in the specification. The briefing only mentions cart management, discount code application, and order confirmation emails. Options a, b, and c map directly to these three features. Option d — a wishlist feature — was never mentioned in the project briefing. The LLM invented this requirement, which is a classic hallucination: plausible for an e-commerce site, but not in the actual specification.</div>
+      <div class="ans-ref">GenAI-3.1.2 | K3 | 2 points</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">21</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-3.1.3 — Chapter 3</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-3.1.3</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q21 of 40</div>
+  </div>
+  <div class="qtext">Which of the following options refers to a benefit that is MOST directly associated with using clear and structured input data formats when working with LLMs for test tasks?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Helps reduce the effort to fine-tune the LLMs for test tasks.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Helps LLMs generate less ambiguous outputs for test tasks.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Helps LLMs generate more context-relevant outputs for test tasks.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Helps LLMs generate more creative outputs for test tasks.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: B</div>
+      <div class="ans-exp">The syllabus mitigation technique states: 'Use clear, interpretable data formats — avoid formats that may be ambiguous or challenging for the GenAI to interpret. Structured, straightforward formats help the model focus on the essential aspects of the task.' The direct benefit is reducing ambiguity in outputs. Option c (context-relevant) relates more to providing complete context in the prompt, not specifically to the data format clarity. Option a (fine-tuning effort) is unrelated to input data format. Option d (creative outputs) is the opposite of what structured formats achieve — structure reduces randomness.</div>
+      <div class="ans-ref">GenAI-3.1.3 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">22</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-3.1.4 — Chapter 3</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-3.1.4</span>
+        <span class="chip chip-k">K1</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q22 of 40</div>
+  </div>
+  <div class="qtext">Which strategy can help reduce variability in LLM outputs by narrowing the probability distribution during inference?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Increasing the learning rate.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Lowering the temperature setting.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Increasing the random seed.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Lowering the random seed.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: B</div>
+      <div class="ans-exp">Temperature is the parameter that controls randomness in LLM outputs. Lowering the temperature narrows the probability distribution during inference — the model becomes more deterministic and consistent, less random. This is one of the two official mitigation techniques for non-deterministic behaviour in the syllabus. Option a (learning rate) relates to model training, not inference/output generation. Options c and d (random seed) can improve reproducibility but changing the seed value doesn't narrow the probability distribution — it just sets a fixed starting point for the same random process.</div>
+      <div class="ans-ref">GenAI-3.1.4 | K1 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">23</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-3.2.1 — Chapter 3</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-3.2.1</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q23 of 40</div>
+  </div>
+  <div class="qtext">Which of the following statements about data privacy concerns related to using Generative AI for software testing is INCORRECT?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Generative AI can unintentionally expose sensitive data through its outputs.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Generative AI tools may store and process sensitive data without explicit user consent, leading to misuse.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Using Generative AI tools without adhering to data protection regulations, such as General Data Protection Regulation (GDPR), can lead to legal disputes.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>An LLM is likely to expose real sensitive data if it hallucinates while generating synthetic test data, regardless of the data it was trained on.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: D</div>
+      <div class="ans-exp">The question asks for the INCORRECT statement. Options a, b, and c are all correct statements about GenAI data privacy risks — the syllabus confirms all three. Option d is incorrect because hallucinations produce fictitious/invented content — not real sensitive data. An LLM hallucinating while generating synthetic test data would produce false, made-up information, not expose real sensitive data. The exposure of real sensitive data is a different risk (unintentional data exposure from training data) — but hallucination specifically means generating incorrect/irrelevant content, not revealing real data.</div>
+      <div class="ans-ref">GenAI-3.2.1 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">24</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-3.2.2 — Chapter 3</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-3.2.2</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q24 of 40</div>
+  </div>
+  <div class="qtext">An attacker injects falsified test results into the training dataset of an LLM intended to recommend optimal test coverage strategies. What type of attack vector does this description BEST refer to?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Malicious code generation</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Context Manipulation</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Request manipulation</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Data poisoning</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: D</div>
+      <div class="ans-exp">Data poisoning = manipulating training data to corrupt the model's learned behaviour. The attacker injects falsified test results into the TRAINING DATASET — this directly poisons the data the model learns from, causing it to recommend incorrect coverage strategies in future. Context manipulation = overloading the context window to extract training data. Request manipulation = crafting deceptive prompts/inputs. Malicious code generation = manipulating the LLM to produce code with backdoors. The key signal is 'training dataset' — anything targeting the training data is data poisoning.</div>
+      <div class="ans-ref">GenAI-3.2.2 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">25</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-3.2.2 — Chapter 3</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-3.2.2</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q25 of 40</div>
+  </div>
+  <div class="qtext">Match each type of attack vector against an LLM (1–4) with the corresponding example (A–D):
+
+1. Context Manipulation
+2. Request manipulation
+3. Data poisoning
+4. Malicious code generation
+
+A. An attacker maliciously modifies the data associated with traceability links between requirements and test cases into the dataset used for fine-tuning an LLM, compromising its accuracy in generating test cases from requirements.
+B. An attacker maliciously crafts and provides deceptive prompts that induce an LLM, fine-tuned to assist testers in automated test script generation, to produce vulnerable test scripts with hidden security flaws.
+C. An attacker maliciously provides large specially crafted prompts that induce an LLM, fine-tuned to assist testers in generating test cases, to accidentally reveal confidential API keys inherited from past test projects.
+D. An attacker maliciously submits carefully modified reference screenshots into a visual testing framework that uses an LLM for comparative visual analysis, to trick the LLM into systematically ignoring genuine UI issues during regression testing.</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>1C, 2D, 3A, 4B</div></div>
+<div class="opt"><div class="opt-l">B</div><div>1B, 2D, 3A, 4C</div></div>
+<div class="opt"><div class="opt-l">C</div><div>1D, 2C, 3B, 4A</div></div>
+<div class="opt"><div class="opt-l">D</div><div>1C, 2B, 3D, 4A</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: A</div>
+      <div class="ans-exp">1-Context Manipulation = C: Large specially crafted prompts overloading context to extract confidential API keys from training data. 2-Request Manipulation = D: Modified reference screenshots submitted as input to trick the visual testing LLM into ignoring UI issues. 3-Data Poisoning = A: Modifying the fine-tuning dataset (traceability links) to corrupt the model's training. 4-Malicious Code Generation = B: Deceptive prompts inducing the LLM to generate test scripts with hidden security flaws (backdoors). The key: context manipulation uses large prompts targeting the context window; request manipulation corrupts the actual inputs sent; data poisoning targets training/fine-tuning data; malicious code generation produces code with hidden vulnerabilities.</div>
+      <div class="ans-ref">GenAI-3.2.2 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">26</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-3.2.3 — Chapter 3</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-3.2.3</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q26 of 40</div>
+  </div>
+  <div class="qtext">Which of the following strategies BEST addresses data privacy risks in the context of Generative AI-powered software testing?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Using multiple LLMs to evaluate and compare test results for improved accuracy.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Replacing sensitive test data with an anonymized version of the same.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Allowing unrestricted access to sensitive test data to improve Generative AI model training.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Disabling encryption of sensitive test data to streamline data storage and transmission processes.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: B</div>
+      <div class="ans-exp">Replacing sensitive test data with an anonymised version is data anonymisation — one of the four core data privacy mitigation measures in the syllabus: 'Data anonymisation and pseudonymisation: masking or replacing sensitive information with non-identifiable data.' This directly prevents sensitive data from being exposed to the LLM. Option a (multiple LLMs for comparison) addresses quality/hallucination, not data privacy. Option c is the opposite of mitigation — unrestricted access increases risk. Option d is the opposite of best practice — disabling encryption actively creates a security vulnerability.</div>
+      <div class="ans-ref">GenAI-3.2.3 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">27</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-3.3.1 — Chapter 3</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-3.3.1</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q27 of 40</div>
+  </div>
+  <div class="qtext">Which of the following options about the impact of LLM usage on energy consumption and CO₂ emission is CORRECT?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Image generation tasks consume substantially more energy than text generation tasks, but produce fewer CO₂ emissions.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Generative AI-powered searches consume significantly less energy than traditional web searches due to their optimized algorithms.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Image generation tasks consume substantially more energy than text generation tasks due to their higher computational complexity.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Text generation tasks consume very little energy, allowing them to be performed by millions of users without significant energy consumption.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: C</div>
+      <div class="ans-exp">The syllabus explicitly states: 'Generating a single image using a powerful AI model can consume as much energy as fully charging a smartphone, while generating text consumes only a small percentage of a smartphone's charge.' Image generation requires far more computational complexity than text generation. Option a is wrong — more energy consumption does correlate with more CO₂ emissions, not fewer. Option b is wrong — GenAI searches consume MORE energy than traditional keyword searches. Option d is wrong — the syllabus explicitly warns that cumulative text generation by millions of users DOES result in substantial energy consumption and CO₂ emissions.</div>
+      <div class="ans-ref">GenAI-3.3.1 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">28</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-3.4.1 — Chapter 3</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-3.4.1</span>
+        <span class="chip chip-k">K1</span>
+        <span class="chip chip-p">1 pt</span>
+        <span class="chip chip-m">Select TWO</span>
+      </div>
+    </div>
+    <div class="qpts">Q28 of 40</div>
+  </div>
+  <div class="qtext">Which TWO of the following standards, or parts of them, are MOST relevant to the use of Generative AI in software testing?</div>
+  <div class="hint">⚠ Select TWO options</div>
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>ISO/IEC 25010:2023</div></div>
+<div class="opt"><div class="opt-l">B</div><div>ISO/IEC 23053:2022</div></div>
+<div class="opt"><div class="opt-l">C</div><div>ISO/IEC/IEEE 29119-2:2021</div></div>
+<div class="opt"><div class="opt-l">D</div><div>ISO/IEC 42001:2023</div></div>
+<div class="opt"><div class="opt-l">E</div><div>ISO/IEC/IEEE 29119-3:2021</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: B and D</div>
+      <div class="ans-exp">From the v1.1 syllabus section 3.4.1, the standards most relevant to GenAI in software testing are: ISO/IEC 23053:2022 (Framework for AI Systems Using ML — provides framework for AI lifecycle processes, safety and transparency) and ISO/IEC 42001:2023 (AI Management System — specifies requirements for managing AI systems within an organisation). ISO/IEC 25010 covers software quality characteristics (not specifically AI). ISO/IEC/IEEE 29119-2 and 29119-3 cover software testing processes and documentation — general testing standards, not GenAI-specific.</div>
+      <div class="ans-ref">GenAI-3.4.1 | K1 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">29</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-4.1.1 — Chapter 4</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-4.1.1</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q29 of 40</div>
+  </div>
+  <div class="qtext">Which of the following components of an LLM-powered testing application is responsible for combining user input with structured and semantically similar data to prepare a prompt for the LLM?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Back-end</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Front-end</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Authentication component</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Post-processing component</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: A</div>
+      <div class="ans-exp">The back-end of an LLM-powered test infrastructure processes user input and manages authentication, data retrieval, prompt preparation, and interaction with the LLM. Specifically, it integrates relational databases (structured data) and vector databases (semantically similar content via embeddings) to combine user input with relevant retrieved data and prepare the prompt. The front-end only receives user input — it doesn't prepare the prompt. Authentication is one function within the back-end. Post-processing is what the back-end does to the LLM's raw output before sending to the front-end — not prompt preparation.</div>
+      <div class="ans-ref">GenAI-4.1.1 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">30</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-4.1.2 — Chapter 4</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-4.1.2</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q30 of 40</div>
+  </div>
+  <div class="qtext">You are a tester working on a banking application with features including user login, account management, and secure transactions. System documentation including API specifications and security requirements is stored in a vector database, while historical test cases are stored in a relational database. Your task is to generate test cases using a RAG framework.
+
+Which of the following options represents the MOST appropriate use of the RAG framework in this scenario?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Submit a query specifying one function to be tested. The RAG framework will retrieve relevant specifications and requirements from the vector database, combine them with historical test cases, and automatically generate accurate and context-aware test cases through the LLM.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Submit a query specifying all functions to be tested. The RAG framework will retrieve relevant specifications and requirements from the vector database, combine them with historical test cases, and automatically generate accurate and context-aware test cases through the LLM.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Use the RAG framework to retrieve historical test cases from the relational database and security requirements from the vector database. Manually review the retrieved information before refining the query for the LLM to generate targeted test cases.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Rely on the LLM's internal training data to generate test cases while using the RAG framework or reference retrieval without directly integrating retrieved information into the generation process.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: A</div>
+      <div class="ans-exp">Option a correctly uses RAG: focused query (one function at a time for precision), retrieves from the vector database (specifications — semantically similar content), combines with relational database (historical test cases — structured data), and generates context-aware test cases. Option b submits ALL functions at once — this is less focused and may overwhelm the context window, reducing quality. Option c manually reviews before sending to LLM — this contradicts the RAG principle where retrieved information is automatically integrated into the generation process. Option d doesn't actually use RAG properly — it relies on training data and doesn't integrate retrieved information, defeating the purpose of RAG.</div>
+      <div class="ans-ref">GenAI-4.1.2 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">31</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-4.1.3 — Chapter 4</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-4.1.3</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q31 of 40</div>
+  </div>
+  <div class="qtext">Which of the following options BEST describes the enhancements that autonomous and semi-autonomous LLM-powered agents bring to automating test processes?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>They can enhance both efficiency and quality in automating test processes through a balanced use of single-agent and multi-agent systems.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>They can enhance quality in automating test processes by adding complex verification checks although at the expense of efficiency.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>They can enhance both efficiency and quality in automating test processes by leveraging their ability to operate with varying levels of human interaction.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>They can enhance both efficiency and quality in automating test processes while eliminating the need for verification within these test processes.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: C</div>
+      <div class="ans-exp">The key distinction in the syllabus is that agents operate with VARYING LEVELS of human interaction — autonomous agents operate independently, semi-autonomous agents have periodic human oversight. This variability allows organisations to balance efficiency (automation) and quality (human verification where needed). Option a focuses on single vs multi-agent, which is a different dimension. Option b says quality comes at the expense of efficiency — this is wrong; agents improve both. Option d is wrong — the syllabus explicitly warns that agents still suffer from hallucinations and reasoning errors, so verification is NOT eliminated and remains essential.</div>
+      <div class="ans-ref">GenAI-4.1.3 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">32</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-4.2.1 — Chapter 4</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-4.2.1</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q32 of 40</div>
+  </div>
+  <div class="qtext">Which of the following statements about fine-tuning language models for specific test tasks is INCORRECT?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Fine-tuning involves training a pre-trained model on task-specific data to enhance its performance and domain knowledge.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Fine-tuning equips a language model with new capabilities by replacing its general knowledge with task-specific reasoning, ensuring the absence of overfitting.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Fine-tuning modifies a pre-trained model's parameters using a targeted dataset to adapt it for a specific domain or task.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Fine-tuning requires high-quality, task-specific datasets to avoid biased or inaccurate results.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: B</div>
+      <div class="ans-exp">The question asks for the INCORRECT statement. Option b is incorrect for two reasons: (1) Fine-tuning does NOT replace general knowledge — it adapts/refines the model on top of existing knowledge; (2) It does NOT ensure the absence of overfitting — overfitting is actually one of the four explicitly named challenges of fine-tuning in the syllabus: 'Mitigating overfitting (model becomes too specialised to training data) to maintain generalisation.' Options a, c, and d are all correct statements about fine-tuning as described in the syllabus.</div>
+      <div class="ans-ref">GenAI-4.2.1 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">33</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-4.2.2 — Chapter 4</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-4.2.2</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q33 of 40</div>
+  </div>
+  <div class="qtext">Which of the following BEST describes the primary focus of Large Language Model Operations (LLMOps) when deploying and managing LLMs for test tasks?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Preventing reliance on Generative AI in test processes.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Managing LLMs effectively across their lifecycle, including privacy, security, and cost considerations.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Limiting LLM usage to chatbot-based testing solutions to reduce complexity.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Fully automating all test tasks without requiring human oversight.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: B</div>
+      <div class="ans-exp">LLMOps is defined in the syllabus as 'the set of practices, tools, and processes designed to streamline the development, deployment, and maintenance of LLMs in production environments.' Managing LLMs across their full lifecycle — including data privacy (section 3.2), security, and cost considerations — is exactly what LLMOps covers. Option a is the opposite of the purpose. Option c incorrectly restricts LLMOps to chatbots only — it applies to all three deployment approaches. Option d contradicts the syllabus emphasis on human-in-the-loop and human oversight throughout.</div>
+      <div class="ans-ref">GenAI-4.2.2 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">34</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-5.1.1 — Chapter 5</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-5.1.1</span>
+        <span class="chip chip-k">K1</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q34 of 40</div>
+  </div>
+  <div class="qtext">Which of the following statements about shadow AI is CORRECT?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Shadow AI enforces compliance with organizational data policies and general AI regulations.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Shadow AI eliminates the need for clear licensing agreements in AI tools.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Shadow AI reduces the risk of intellectual property disputes.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Shadow AI may lead to unauthorized accesses to sensitive information.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: D</div>
+      <div class="ans-exp">Shadow AI is the use of GenAI tools without formal organisational approval or oversight. The three risks the syllabus identifies are: (1) information security and data privacy weaknesses leading to potential data breaches and unauthorised access, (2) compliance and regulatory issues, (3) vague intellectual property creating IP disputes. Option d correctly identifies that shadow AI may lead to unauthorised access to sensitive information — this is a direct consequence of using unsecured personal AI tools with no governance. Options a, b, and c all describe the OPPOSITE of what shadow AI does — it causes compliance failures, creates licensing uncertainty, and increases IP risk, not reduces them.</div>
+      <div class="ans-ref">GenAI-5.1.1 | K1 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">35</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-5.1.2 — Chapter 5</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-5.1.2</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q35 of 40</div>
+  </div>
+  <div class="qtext">What is a key aspect to consider when defining a Generative AI strategy for software testing?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Prepare training programs designed to ensure that team members obtain certifications specific to each LLM they use.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Select LLMs that can be integrated appropriately with existing test environments and test tools.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Ensure that as much input data as possible is available to increase the likelihood of obtaining effective LLM outputs.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Collect standard supervised machine learning metrics to evaluate the effectiveness of LLM outputs.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: B</div>
+      <div class="ans-exp">The syllabus states that selecting the right LLMs is critical and 'should be aligned with test objectives, while ensuring compatibility with existing test infrastructure and meeting system scalability requirements.' Option b directly reflects this — LLM selection must consider integration with existing test environments and tools. Option a is wrong — the strategy requires training programs but NOT necessarily certifications for each specific LLM. Option c is wrong — the strategy emphasises data quality and minimisation, not maximising the amount of data. Option d is wrong — the syllabus defines specific GenAI evaluation metrics (the 7 from section 2.3.1), not standard supervised ML metrics.</div>
+      <div class="ans-ref">GenAI-5.1.2 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">36</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-5.1.3 — Chapter 5</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-5.1.3</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q36 of 40</div>
+  </div>
+  <div class="qtext">Which of the following statements BEST describes one of the key criteria to select an appropriate LLM for specific test tasks within a test organization?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>A key selection criterion involves evaluating the LLM's performance for the test tasks against the publicly available benchmarks for LLMs in code generation.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>A key selection criterion involves evaluating recurring costs such as those associated with the computational resources required to run the LLM.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>A key selection criterion involves evaluating the LLM against the publicly available community benchmarks to ensure full compatibility with them.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>A key selection criterion involves evaluating recurring costs such as those associated with a proof of concept aimed at demonstrating the suitability of an LLM for the test tasks.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: B</div>
+      <div class="ans-exp">The four official selection criteria are: model performance, fine-tuning potential, recurring cost, community and support. Option b correctly refers to recurring cost — specifically 'licensing fees and operational expenses' including computational resources. Option a is wrong — the syllabus says to evaluate against the organisation's OWN benchmarks, not publicly available code generation benchmarks (which don't target software test tasks). Option c is wrong — the criterion is community support, not evaluating against community benchmarks for 'full compatibility'. Option d is wrong — a proof of concept cost is a one-time evaluation cost, not a recurring cost.</div>
+      <div class="ans-ref">GenAI-5.1.3 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">37</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-5.1.4 — Chapter 5</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-5.1.4</span>
+        <span class="chip chip-k">K1</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q37 of 40</div>
+  </div>
+  <div class="qtext">What are the key phases in the adoption of Generative AI in a test organization?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Discovery, initiation and usage definition, utilization and iteration</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Awareness, usage prioritization, performance monitoring</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Planning, experimentation, evaluation and refinement</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Training, testing, implementation, and scaling</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: A</div>
+      <div class="ans-exp">The v1.1 syllabus explicitly defines three phases: (1) Discovery — awareness and capability building, training teams, experimenting with initial use cases; (2) Initiation and usage definition — identifying and prioritising practical use cases, building expertise; (3) Utilisation and iteration — full integration, continuous monitoring and improvement. Option a matches exactly. Options b, c, and d describe plausible-sounding phases but are not the official v1.1 terms. Note: v1.0 had four phases — v1.1 changed this to three. The correct answer is definitively option a.</div>
+      <div class="ans-ref">GenAI-5.1.4 | K1 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">38</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-5.2.1 — Chapter 5</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-5.2.1</span>
+        <span class="chip chip-k">K2</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q38 of 40</div>
+  </div>
+  <div class="qtext">Which of the following options BEST refers to an example of knowledge and/or skills required for testers to work effectively with LLMs in test processes?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Mastering techniques specifically aimed at preventing LLMs from hallucinating and incurring reasoning errors when performing specific test tasks.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Selecting and implementing suitable test automation approaches, such as keyword-driven test automation, for automating test processes.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Choosing the most appropriate LLM based on criteria such as its capability to be adapted or customized to perform specific test tasks.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Ensuring the validation and test data used in the development of the LLMs are of the highest quality.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: C</div>
+      <div class="ans-exp">The syllabus section 5.2.1 explicitly lists 'assessing LLM capabilities' as an essential skill for testers — including understanding which model is most appropriate for a given task. Choosing the appropriate LLM based on its adaptability (fine-tuning potential) is directly from the four selection criteria and the skills section. Option a is wrong — the syllabus says hallucinations CANNOT be fully prevented, only mitigated; 'mastering techniques to prevent' overstates what is possible. Option b relates to test automation methodology (keyword-driven), not specifically GenAI skills. Option d is about LLM development quality, which is not a tester's responsibility.</div>
+      <div class="ans-ref">GenAI-5.2.1 | K2 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">39</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-5.2.2 — Chapter 5</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-5.2.2</span>
+        <span class="chip chip-k">K1</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q39 of 40</div>
+  </div>
+  <div class="qtext">What is the BEST approach for cultivating skills within test teams to specifically support the adoption of Generative AI?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Rely mainly on external expert courses with hands-on practice, aiming to integrate AI into all daily test tasks at once.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Encourage independent experimentation with various LLMs without following a structured process.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Adopt a hands-on, gradual learning process supported by guided exercises, peer learning, and knowledge-sharing communities.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Rely mainly on theoretical courses from external experts, aiming to gradually integrate AI into daily test tasks in line with actual learning.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: C</div>
+      <div class="ans-exp">The syllabus section 5.2.2 explicitly states: 'A hands-on approach is essential to strategically train test teams in GenAI for testing. This includes practicing with various LLMs/SLMs, following structured learning paths, and gradually developing know-how through sharing within the organisation. The focus of training is on developing practical skills through guided exercises, peer learning, and the gradual integration of AI into daily test tasks.' Option c matches all key elements: hands-on, gradual, guided exercises, peer learning, knowledge-sharing communities. Option a is wrong — integrating into ALL tasks at once contradicts the gradual approach. Option b lacks structure. Option d is wrong — mainly theoretical courses contradict the hands-on emphasis.</div>
+      <div class="ans-ref">GenAI-5.2.2 | K1 | 1 point</div>
+    </div>
+  </details>
+</div><div class="qcard">
+  <div class="qtop">
+    <div class="qnum ">40</div>
+    <div class="qmeta">
+      <div class="qlo">LO: GenAI-5.2.3 — Chapter 5</div>
+      <div class="chips">
+        <span class="chip chip-lo">GenAI-5.2.3</span>
+        <span class="chip chip-k">K1</span>
+        <span class="chip chip-p">1 pt</span>
+        
+      </div>
+    </div>
+    <div class="qpts">Q40 of 40</div>
+  </div>
+  <div class="qtext">Which of the following answers BEST describes how the roles and responsibilities of testers and test managers within a test organization are impacted by the adoption of Generative AI for software testing?</div>
+  
+  <div class="opts"><div class="opt"><div class="opt-l">A</div><div>Testers shift their focus from manually designing test cases to guiding and verifying AI-generated testware.</div></div>
+<div class="opt"><div class="opt-l">B</div><div>Test managers shift their focus from managing test projects to understanding the inner working of Generative AI technologies.</div></div>
+<div class="opt"><div class="opt-l">C</div><div>Testers shift their focus from manually designing test cases to overseeing AI-based test processes.</div></div>
+<div class="opt"><div class="opt-l">D</div><div>Test managers shift their focus from relying on people to relying solely on Generative AI to boost productivity in test tasks.</div></div>
+</div>
+  <details class="reveal">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <div class="ans-body">
+      <div class="ans-hdr"><span class="ans-tag">Answer</span></div>
+      <div class="ans-correct">Correct: A</div>
+      <div class="ans-exp">The syllabus states: 'Testers evolve from test design and test execution specialists to AI-assisted test specialists, combining their expertise in test techniques with skills to guide and verify AI-generated testware.' Option a matches this exactly. Option c is wrong — overseeing AI-based test processes is the test MANAGER's new role, not the tester's. Option b is wrong — test managers shift to developing AI-based test strategy, AI risk management, and overseeing hybrid teams — NOT to understanding the inner workings of AI technology. Option d is wrong — the syllabus emphasises human-AI collaboration and hybrid teams, explicitly NOT replacing people with GenAI.</div>
+      <div class="ans-ref">GenAI-5.2.3 | K1 | 1 point</div>
+    </div>
+  </details>
+</div>
+</div>
+</body>
+</html>
